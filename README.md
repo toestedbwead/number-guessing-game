@@ -1,63 +1,135 @@
-# a cli game
-# display a welcome message along w rules
-# computer can only select from 1-100
-# user can select difficulty level (easy, medium, hard)
-# each difficulty has their own number of chances (guess)
-# if user is correct - system will display congratulations and the number of attempts made to guess the number
-# the game should end when user guesses correct or runs out of chances
-
-# additional features
-# allow the user to play multiple rounds of game unless they decide to quit
-# add a timer to see how long the user guess the number
-# implement a hint system 
-# keep track of user's highscore (the lowest number of attempts it took to guess the number under a specific difficulty level)
-
-# additional learning
-# organize the file structure. file for each commands / features so it's readable
-# test and apply git branching / merging
-
 # Number Guessing Game
 
-> You are required to build a simple number guessing game where the computer randomly selects a number and the user has to guess it. The user will be given a limited number of chances to guess the number. If the user guesses the number correctly, the game will end, and the user will win. Otherwise, the game will continue until the user runs out of chances.
+A CLI-based number guessing game where you try to guess a randomly generated number within a limited number of attempts. Built with Python using professional practices including OOP, modular structure, and git workflows.
 
-# Requirements
-> It is a CLI-based game, so you need to use the command line to interact with the game. The game should work as follows:
+## How to Play
 
-1. When the game starts, it should display a welcome message along with the rules of the game.
-2. The computer should randomly select a number between 1 and 100.
-3. User should select the difficulty level (easy, medium, hard) which will determine the number of chances they get to guess the number.
-4. The user should be able to enter their guess.
-5. If the user's guess is correct, the game should display a congratulatory message along with the number of attempts it took to guess the number.
-6. If the user's guess is incorrect, the game should display a message indicating whether the number is greater or less than the user's guess.
-7. The game should end when the user guesses the correct number or runs out of chances.
+1. The computer generates a random number between 1 and 100
+2. Select your difficulty level (Easy, Medium, or Hard)
+3. Enter your guesses and receive hints
+4. Win by guessing correctly before running out of attempts!
 
-> Here is a sample output of the game:
+## Getting Started
+
+**Run the game:**
+```bash
+python main.py
+```
+
+## Difficulty Levels
+
+- **Easy**: 10 chances to guess
+- **Medium**: 5 chances to guess
+- **Hard**: 3 chances to guess
+
+## Requirements Met
+
+Welcome message with game rules  
+Random number generation (1-100)  
+Difficulty selection system  
+Input validation and error handling  
+Hint system (higher/lower feedback)  
+Attempt tracking and display  
+Win/lose conditions  
+
+## Sample Gameplay
 
 ```
 Welcome to the Number Guessing Game!
-I'm thinking of a number between 1 and 100.
-You have 5 chances to guess the correct number.
+I'm thinking of a number between 1 and 100
+
 Please select the difficulty level:
 1. Easy (10 chances)
 2. Medium (5 chances)
 3. Hard (3 chances)
+
 Enter your choice: 2
-Great! You have selected the Medium difficulty level.
-Let's start the game!
+Great! You selected medium difficulty.
+I'm thinking of a number between 1 and 100. You have 5 chances.
+
 Enter your guess: 50
-Incorrect! The number is less than 50.
+Too high! Try again.
+You have 4 attempts remaining.
+
 Enter your guess: 25
-Incorrect! The number is greater than 25.
+Too low! Try again.
+You have 3 attempts remaining.
+
 Enter your guess: 35
-Incorrect! The number is less than 35.
+Too high! Try again.
+You have 2 attempts remaining.
+
 Enter your guess: 30
-Congratulations! You guessed the correct number in 4 attempts.
+You win! You finally got it at 4 attempts.
 ```
 
+## Project Structure
 
-> To make the game more interesting, you can add the following features:
+```
+number-guessing-game/
+├── main.py              # Game orchestrator and entry point
+├── game/
+│   ├── __init__.py      # Package initializer
+│   ├── difficulty.py    # Difficulty configuration
+│   ├── engine.py        # Game logic (GameEngine class)
+│   └── ui.py            # User interface functions
+├── .gitignore
+└── README.md
+```
 
-1. Allow the user to play multiple rounds of the game (i.e., keep playing until the user decides to quit). You can do this by asking the user if they want to play again after each round.
-2. Add a timer to see how long it takes the user to guess the number.
-3. Implement a hint system that provides clues to the user if they are stuck.
-4. Keep track of the user's high score (i.e., the fewest number of attempts it took to guess the number under a specific difficulty level).
+## Technical Implementation
+
+**Object-Oriented Design:**
+- `GameEngine` class manages game state and logic
+- Separation of concerns across modules
+- Clean interfaces between components
+
+**Modular Structure:**
+- `difficulty.py` - Configuration for game modes
+- `engine.py` - Core game logic (number generation, guess validation)
+- `ui.py` - User interaction (input/output, validation)
+- `main.py` - Orchestrates all components
+
+**Professional Practices:**
+- Input validation with try/except error handling
+- Type-consistent return values
+- Clear function responsibilities
+- Comprehensive docstrings
+
+## Learning Objectives Achieved
+
+This project was built to practice:
+- Object-Oriented Programming (classes, objects, methods)
+- Git branching and merging workflows
+- Professional file organization
+- Separation of concerns
+- Error handling and input validation
+- Modular code design
+
+## Future Enhancements
+
+Potential features for future iterations:
+- Play multiple rounds with replay option
+- Timer to track solving speed
+- High score tracking per difficulty
+- Advanced hint system
+- Configurable number ranges
+
+## Development Process
+
+Built using feature branch workflow:
+1. `feature/difficulty-settings` - Configuration module
+2. `feature/user-interface` - UI functions
+3. `feature/game-engine` - Core game logic with OOP
+4. `feature/main-orchestrator` - Game loop and integration
+
+## Project Status
+
+**Status:** Complete (Core Features)  
+**Version:** 1.0  
+**Date:** December 3, 2025
+
+---
+
+*Built as part of backend development learning journey - Project #5*
+Project is based on: https://roadmap.sh/projects/number-guessing-game
